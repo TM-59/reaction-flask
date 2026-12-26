@@ -16,7 +16,7 @@ with $f(a) = -k a^n$.
 
 ![Error of the integration against the step](figures/convergence.svg)
 
-*Figure: $\log_{10}$ of the relative error at $t = 20$ s against $\log_{10} \Delta t$ for both orders (dots), with lines of slope 4 through the smallest step. The dots lie on the slope-4 lines until rounding takes over.*
+*Figure: $\log_{10}$ of the relative error at $t = 20$ s against $\log_{10} \Delta t$ for both orders (dots), with lines of slope 4 through the smallest step. The dots lie on the slope-4 lines over the whole range; see [figures/values.md](figures/values.md) for the numbers.*
 
 **Assumptions and where they break.** The reaction is irreversible, the volume and temperature are constant (so $k$ is constant) and the mixture is uniform. Real reactions with a reverse step approach an equilibrium instead of zero; at very small $\Delta t$ the error stops falling because of rounding ($\approx 10^{-16}$ per step).
 
