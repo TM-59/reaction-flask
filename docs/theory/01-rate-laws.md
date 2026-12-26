@@ -48,7 +48,7 @@ so a plot of $\ln a$ against $t$ is a straight line of slope $-k$.
 
 **Code.** `kinetics_first_order` in `src/kinetics.c` evaluates the law; `kinetics_slope` fits the straight line.
 
-**Tests.** `test_first_order_matches_integrated_law`: with $\Delta t = 0.01$ s the numerical solution must stay within a relative $10^{-8}$ of $a_0 e^{-kt}$ for $0 \le t \le 20$ s, and the least-squares slope of $\ln a$ against $t$ must be $-k$ within a relative $10^{-8}$.
+**Tests.** `test_first_order_matches_integrated_law`: with $\Delta t = 0.01$ s the numerical solution must stay within a relative $1 \times 10^{-8}$ of $a_0 e^{-kt}$ for $0 \le t \le 20$ s, and the least-squares slope of $\ln a$ against $t$ must be $-k$ within a relative $1 \times 10^{-8}$.
 
 ## S03 — The integrated second-order law
 
@@ -68,7 +68,7 @@ so a plot of $1/a$ against $t$ is a straight line of slope $k$.
 
 **Code.** `kinetics_second_order` in `src/kinetics.c` evaluates the law; `kinetics_slope` fits the straight line.
 
-**Tests.** `test_second_order_matches_integrated_law`: with $\Delta t = 0.01$ s the numerical solution must stay within a relative $10^{-8}$ of $a_0/(1 + k a_0 t)$ for $0 \le t \le 20$ s, and the least-squares slope of $1/a$ against $t$ must be $k$ within a relative $10^{-8}$.
+**Tests.** `test_second_order_matches_integrated_law`: with $\Delta t = 0.01$ s the numerical solution must stay within a relative $1 \times 10^{-8}$ of $a_0/(1 + k a_0 t)$ for $0 \le t \le 20$ s, and the least-squares slope of $1/a$ against $t$ must be $k$ within a relative $1 \times 10^{-8}$.
 
 ## S04 — Half-lives
 
@@ -88,4 +88,4 @@ For second order, the next half-life (from $a_0/2$ to $a_0/4$) is $2/(k a_0)$, t
 
 **Code.** `kinetics_half_life` in `src/kinetics.c` evaluates the formulas; `kinetics_time_to_reach` integrates until $a$ falls to a given level and places the crossing inside the last step by cubic Hermite interpolation (it uses $a$ and $\mathrm{d}a/\mathrm{d}t$ at both ends of the step, so its error is $O(\Delta t^4)$ like the integration).
 
-**Tests.** `test_first_order_half_life_does_not_depend_on_a0` (for $a_0 = 0.1, 1, 10$ the first and the second half-life equal $\ln 2/k$ within a relative $10^{-8}$) and `test_second_order_half_life_is_one_over_k_a0` (for $a_0 = 0.5, 1, 2$ the first half-life equals $1/(k a_0)$ and the second $2/(k a_0)$ within a relative $10^{-8}$).
+**Tests.** `test_first_order_half_life_does_not_depend_on_a0` (for $a_0 = 0.1, 1, 10$ the first and the second half-life equal $\ln 2/k$ within a relative $1 \times 10^{-8}$) and `test_second_order_half_life_is_one_over_k_a0` (for $a_0 = 0.5, 1, 2$ the first half-life equals $1/(k a_0)$ and the second $2/(k a_0)$ within a relative $1 \times 10^{-8}$).

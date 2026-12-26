@@ -19,11 +19,11 @@ What `make test` compares with theory (measured on the current code, $k = 0.3$, 
 | Check | Measured | Theory | Difference | Tolerance |
 |---|---|---|---|---|
 | Observed order of the Runge–Kutta error, first / second order | 4.036 / 3.993 | 4 | 0.90 % / 0.17 % | 2.5 % |
-| First order, $0 \le t \le 20$ s, largest relative difference | $4.1 \times 10^{-12}$ | $a_0 e^{-kt}$ | — | $10^{-8}$ |
-| Second order, $0 \le t \le 20$ s, largest relative difference | $5.3 \times 10^{-13}$ | $a_0 / (1 + k a_0 t)$ | — | $10^{-8}$ |
-| First-order half-life, $a_0 = 0.1, 1, 10$ mol/L | 2.3104906019 s | $\ln 2 / k = 2.3104906019$ s | $\le 6.7 \times 10^{-13}$ | $10^{-8}$ |
-| Second-order half-life, $a_0 = 1$ mol/L | 3.3333333333 s | $1/(k a_0) = 3.3333333333$ s | $4.8 \times 10^{-13}$ | $10^{-8}$ |
-| Second-order second half-life, $a_0 = 1$ mol/L | 6.6666666667 s | $2/(k a_0)$ | $3.1 \times 10^{-13}$ | $10^{-8}$ |
+| First order, $0 \le t \le 20$ s, largest relative difference | $4.1 \times 10^{-12}$ | $a_0 e^{-kt}$ | — | $1 \times 10^{-8}$ |
+| Second order, $0 \le t \le 20$ s, largest relative difference | $5.3 \times 10^{-13}$ | $a_0 / (1 + k a_0 t)$ | — | $1 \times 10^{-8}$ |
+| First-order half-life, $a_0 = 0.1, 1, 10$ mol/L | 2.3104906019 s | $\ln 2 / k = 2.3104906019$ s | $\le 6.7 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Second-order half-life, $a_0 = 1$ mol/L | 3.3333333333 s | $1/(k a_0) = 3.3333333333$ s | $4.8 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Second-order second half-life, $a_0 = 1$ mol/L | 6.6666666667 s | $2/(k a_0)$ | $3.1 \times 10^{-13}$ | $1 \times 10^{-8}$ |
 
 The first-order half-life is the same from every starting concentration; the second-order one doubles from one halving to the next, which is how the order is told apart in measured data.
 

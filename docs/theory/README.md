@@ -36,10 +36,10 @@ All runs use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Delta t = 0.01$ s un
 | Test | What is compared | Tolerance |
 |---|---|---|
 | `test_rk4_error_falls_as_dt_to_the_fourth` | both orders, $a_0 = 1$: observed order $\log_2(\varepsilon_{\Delta t} / \varepsilon_{\Delta t/2})$ of the error at $t = 20$ s for $\Delta t = 0.2, 0.1$ s | within 2.5 % of 4 |
-| `test_first_order_matches_integrated_law` | $a_0 = 1$, $0 \le t \le 20$ s: largest relative difference from $a_0 e^{-kt}$; least-squares slope of $\ln a$ against $t$ | $10^{-8}$; slope within $10^{-8}$ of $-k$ (relative) |
-| `test_second_order_matches_integrated_law` | $a_0 = 1$, $0 \le t \le 20$ s: largest relative difference from $1/(1/a_0 + kt)$; least-squares slope of $1/a$ against $t$ | $10^{-8}$; slope within $10^{-8}$ of $k$ (relative) |
-| `test_first_order_half_life_does_not_depend_on_a0` | $a_0 = 0.1, 1, 10$: time for $a$ to fall to $a_0/2$, and from $a_0/2$ to $a_0/4$, against $\ln 2 / k$ | $10^{-8}$ (relative) |
-| `test_second_order_half_life_is_one_over_k_a0` | $a_0 = 0.5, 1, 2$: time to $a_0/2$ against $1/(k a_0)$; time from $a_0/2$ to $a_0/4$ against $2/(k a_0)$ | $10^{-8}$ (relative) |
+| `test_first_order_matches_integrated_law` | $a_0 = 1$, $0 \le t \le 20$ s: largest relative difference from $a_0 e^{-kt}$; least-squares slope of $\ln a$ against $t$ | $1 \times 10^{-8}$; slope within $1 \times 10^{-8}$ of $-k$ (relative) |
+| `test_second_order_matches_integrated_law` | $a_0 = 1$, $0 \le t \le 20$ s: largest relative difference from $1/(1/a_0 + kt)$; least-squares slope of $1/a$ against $t$ | $1 \times 10^{-8}$; slope within $1 \times 10^{-8}$ of $k$ (relative) |
+| `test_first_order_half_life_does_not_depend_on_a0` | $a_0 = 0.1, 1, 10$: time for $a$ to fall to $a_0/2$, and from $a_0/2$ to $a_0/4$, against $\ln 2 / k$ | $1 \times 10^{-8}$ (relative) |
+| `test_second_order_half_life_is_one_over_k_a0` | $a_0 = 0.5, 1, 2$: time to $a_0/2$ against $1/(k a_0)$; time from $a_0/2$ to $a_0/4$ against $2/(k a_0)$ | $1 \times 10^{-8}$ (relative) |
 
 ## Public functions that state no law
 
