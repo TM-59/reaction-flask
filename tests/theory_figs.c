@@ -86,7 +86,7 @@ static int concentration(void)
     s[1] = (Series){"first order, numerical", dx, dy[0], DOTS, "#1f77b4", SVG_DOTS};
     s[2] = (Series){"second order, a0/(1 + k a0 t)", lx, ly[1], LINE, "#d62728", SVG_LINE};
     s[3] = (Series){"second order, numerical", dx, dy[1], DOTS, "#d62728", SVG_DOTS};
-    Chart c = {"Concentration, k = 0.3, a0 = 1 mol/L", "t (s)", "a (mol/L)", 0, 20, 0, 1.05,
+    Chart c = {"Concentration, k = 0.3, a0 = 1 mol/L", "t (s)", "a (mol/L)", 0, 20, 0, 1.2,
                NULL, 0, 4};
     return svg_plot(path("concentration.svg"), &c, s, 4);
 }
@@ -152,7 +152,7 @@ static int half_life(void)
         {"second order, measured", dx, d2, D, "#d62728", SVG_DOTS},
     };
     Chart c = {"Half-life against initial concentration, k = 0.3", "a0 (mol/L)",
-               "half-life (s)", 0, 4.25, 0, 14, NULL, 0, 0};
+               "half-life (s)", 0, 4, 0, 14, NULL, 0, 7};
     return svg_plot(path("half-life.svg"), &c, s, 4);
 }
 
