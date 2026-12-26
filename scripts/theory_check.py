@@ -19,7 +19,9 @@ REF = re.compile(r"`([^`#\s]+)#([A-Za-z_][A-Za-z0-9_]*)`")
 SECTION = re.compile(r"^## (S\d\d) — .*$", re.MULTILINE)
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-PROTOTYPE = re.compile(r"^[A-Za-z_][\w \*]*?\b([a-z]+_[a-z0-9_]+)\(", re.MULTILINE)
+# A declaration starts at the beginning of a line with a return type: "Fresnel fresnel(",
+# "double vec2_angle(", "RayPath trace_layers(". Continuation lines are indented and do not match.
+PROTOTYPE = re.compile(r"^(?:[A-Za-z_]\w*[ \*]+)+([A-Za-z_]\w*)\(", re.MULTILINE)
 
 
 def main() -> int:
