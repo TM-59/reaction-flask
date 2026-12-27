@@ -22,7 +22,7 @@ static int checks, failures;
     do {                                                                                           \
         double g_ = (got), w_ = (want);                                                            \
         double r_ = fabs(g_ - w_) / fabs(w_);                                                      \
-        printf("  %-34s %14.9f vs %14.9f  rel %.2e (tol %.1e)\n", #got, g_, w_, r_, (double)(tol)); \
+        printf("  %-34s %15.9g vs %15.9g  rel %.2e (tol %.1e)\n", #got, g_, w_, r_, (double)(tol)); \
         CHECK(r_ <= (tol));                                                                        \
     } while (0)
 

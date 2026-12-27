@@ -52,3 +52,71 @@ k = 0.3, dt = 0.01 s unless stated.
 | half-life | a0 = 3.0 mol/L | first order 2.3104906019 (ln 2/k 2.3104906019), second order 1.1111111112 (1/(k a0) 1.1111111111) |
 | half-life | a0 = 3.5 mol/L | first order 2.3104906019 (ln 2/k 2.3104906019), second order 0.9523809525 (1/(k a0) 0.9523809524) |
 | half-life | a0 = 4.0 mol/L | first order 2.3104906019 (ln 2/k 2.3104906019), second order 0.8333333334 (1/(k a0) 0.8333333333) |
+| arrhenius plot | T = 600 K | k read off the decay 6.511996e-06, law 6.511996e-06 L/(mol s) |
+| arrhenius plot | T = 620 K | k read off the decay 2.158274e-05, law 2.158274e-05 L/(mol s) |
+| arrhenius plot | T = 670 K | k read off the decay 3.156199e-04, law 3.156199e-04 L/(mol s) |
+| arrhenius plot | T = 740 K | k read off the decay 7.340839e-03, law 7.340839e-03 L/(mol s) |
+| arrhenius plot | fit to the HI data | Ea = 185.31 kJ/mol, A = 8.828e+10 L/(mol s) |
+| arrhenius decay | T = 680 K | k 5.1477e-04 L/(mol s), first half-life 3885 s |
+| arrhenius decay | T = 700 K | k 1.3131e-03 L/(mol s), first half-life 1523 s |
+| arrhenius decay | T = 720 K | k 3.1799e-03 L/(mol s), first half-life 629 s |
+| arrhenius energies | T = 300 K | collisions above 20 kJ/mol: 0.297 % |
+| arrhenius energies | T = 600 K | collisions above 20 kJ/mol: 9.092 % |
+| arrhenius energies | T = 900 K | collisions above 20 kJ/mol: 25.365 % |
+| arrhenius collision | T = 300 K | k 2.406058e+07 L/(mol s), Ea 21.247 kJ/mol (E0 + RT/2 21.247) |
+| arrhenius collision | T = 400 K | k 2.062224e+08 L/(mol s), Ea 21.663 kJ/mol (E0 + RT/2 21.663) |
+| arrhenius collision | T = 500 K | k 7.675858e+08 L/(mol s), Ea 22.079 kJ/mol (E0 + RT/2 22.079) |
+| arrhenius collision | T = 600 K | k 1.874743e+09 L/(mol s), Ea 22.494 kJ/mol (E0 + RT/2 22.494) |
+| arrhenius collision | T = 700 K | k 3.590431e+09 L/(mol s), Ea 22.910 kJ/mol (E0 + RT/2 22.910) |
+| arrhenius collision | T = 800 K | k 5.897816e+09 L/(mol s), Ea 23.326 kJ/mol (E0 + RT/2 23.326) |
+| arrhenius collision | T = 900 K | k 8.736971e+09 L/(mol s), Ea 23.742 kJ/mol (E0 + RT/2 23.742) |
+| equilibrium starts | ester at the start 0.0 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1650 s) |
+| equilibrium starts | ester at the start 0.4 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1615 s) |
+| equilibrium starts | ester at the start 0.8 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1596 s) |
+| equilibrium starts | ester at the start 1.0 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1651 s) |
+| equilibrium disturbance | stage 0 | Q starts at 50.000, extent -0.000000 mol/L, then H2 0.100000, I2 0.100000, HI 0.707107 |
+| equilibrium disturbance | stage 1 | Q starts at 16.667, extent +0.048556 mol/L, then H2 0.251444, I2 0.051444, HI 0.804218 |
+| equilibrium disturbance | stage 2 | Q starts at 7.155, extent +0.037916 mol/L, then H2 0.213529, I2 0.013529, HI 0.380049 |
+| equilibrium temperature | 0.005 mol/L, T = 250 K | K = 5.403958e-05 mol/L (van 't Hoff 5.403958e-05), split 0.0506 |
+| equilibrium temperature | 0.005 mol/L, T = 270 K | K = 4.149303e-04 mol/L (van 't Hoff 4.149303e-04), split 0.1340 |
+| equilibrium temperature | 0.005 mol/L, T = 290 K | K = 2.405099e-03 mol/L (van 't Hoff 2.405099e-03), split 0.2918 |
+| equilibrium temperature | 0.005 mol/L, T = 310 K | K = 1.111268e-02 mol/L (van 't Hoff 1.111268e-02), split 0.5177 |
+| equilibrium temperature | 0.005 mol/L, T = 330 K | K = 4.265174e-02 mol/L (van 't Hoff 4.265174e-02), split 0.7419 |
+| equilibrium temperature | 0.005 mol/L, T = 350 K | K = 1.403778e-01 mol/L (van 't Hoff 1.403778e-01), split 0.8877 |
+| equilibrium temperature | 0.005 mol/L, T = 370 K | K = 4.061897e-01 mol/L (van 't Hoff 4.061897e-01), split 0.9551 |
+| equilibrium temperature | 0.050 mol/L, T = 250 K | K = 5.403958e-05 mol/L (van 't Hoff 5.403958e-05), split 0.0163 |
+| equilibrium temperature | 0.050 mol/L, T = 270 K | K = 4.149303e-04 mol/L (van 't Hoff 4.149303e-04), split 0.0445 |
+| equilibrium temperature | 0.050 mol/L, T = 290 K | K = 2.405099e-03 mol/L (van 't Hoff 2.405099e-03), split 0.1038 |
+| equilibrium temperature | 0.050 mol/L, T = 310 K | K = 1.111268e-02 mol/L (van 't Hoff 1.111268e-02), split 0.2096 |
+| equilibrium temperature | 0.050 mol/L, T = 330 K | K = 4.265174e-02 mol/L (van 't Hoff 4.265174e-02), split 0.3673 |
+| equilibrium temperature | 0.050 mol/L, T = 350 K | K = 1.403778e-01 mol/L (van 't Hoff 1.403778e-01), split 0.5574 |
+| equilibrium temperature | 0.050 mol/L, T = 370 K | K = 4.061897e-01 mol/L (van 't Hoff 4.061897e-01), split 0.7344 |
+| titration curves | 0.0 mL | strong 1.0000 (table 1.00), acetic 2.8753 (table 2.87) |
+| titration curves | 5.0 mL | strong 1.1761 (table 1.18), acetic 4.1450 (table 4.14) |
+| titration curves | 10.0 mL | strong 1.3680 (table 1.37), acetic 4.5693 (table 4.57) |
+| titration curves | 15.0 mL | strong 1.6021 (table 1.60), acetic 4.9212 (table 4.92) |
+| titration curves | 20.0 mL | strong 1.9542 (table 1.95), acetic 5.3470 (table 5.35) |
+| titration curves | 24.0 mL | strong 2.6902 (table 2.69), acetic 6.1251 (table 6.13) |
+| titration curves | 25.0 mL | strong 7.0000 (table 7.00), acetic 8.7219 (table 8.72) |
+| titration curves | 26.0 mL | strong 11.2924 (table 11.29), acetic 11.2924 (table 11.29) |
+| titration curves | 30.0 mL | strong 11.9586 (table 11.96), acetic 11.9586 (table 11.96) |
+| titration curves | 40.0 mL | strong 12.3632 (table 12.36), acetic 12.3632 (table 12.36) |
+| titration curves | 50.0 mL | strong 12.5229 (table 12.52), acetic 12.5229 (table 12.52) |
+| titration half | Ka = 1.0e-04, 0.0001 mol/L | pH - pKa = +0.667050 |
+| titration half | Ka = 1.0e-04, 0.0010 mol/L | pH - pKa = +0.176091 |
+| titration half | Ka = 1.0e-04, 0.0100 mol/L | pH - pKa = +0.024628 |
+| titration half | Ka = 1.0e-04, 0.1000 mol/L | pH - pKa = +0.002590 |
+| titration half | Ka = 1.0e-04, 1.0000 mol/L | pH - pKa = +0.000260 |
+| titration half | Ka = 1.8e-05, 0.0001 mol/L | pH - pKa = +0.263471 |
+| titration half | Ka = 1.8e-05, 0.0010 mol/L | pH - pKa = +0.042558 |
+| titration half | Ka = 1.8e-05, 0.0100 mol/L | pH - pKa = +0.004640 |
+| titration half | Ka = 1.8e-05, 0.1000 mol/L | pH - pKa = +0.000469 |
+| titration half | Ka = 1.8e-05, 1.0000 mol/L | pH - pKa = +0.000047 |
+| titration half | Ka = 1.0e-06, 0.0001 mol/L | pH - pKa = +0.024367 |
+| titration half | Ka = 1.0e-06, 0.0010 mol/L | pH - pKa = +0.002564 |
+| titration half | Ka = 1.0e-06, 0.0100 mol/L | pH - pKa = +0.000258 |
+| titration half | Ka = 1.0e-06, 0.1000 mol/L | pH - pKa = +0.000026 |
+| titration half | Ka = 1.0e-06, 1.0000 mol/L | pH - pKa = +0.000003 |
+| titration slope | strong acid | steepest at 25.00000000 mL, pH 7.0000, 1e3.64 per mL |
+| titration slope | acetic acid | steepest at 24.99999861 mL, pH 8.7218, 1e1.92 per mL |
+| titration buffer | 0.1 M acetic acid | largest near pH 4.73: 0.057591 mol/L (ln 10 C / 4 = 0.057565) |

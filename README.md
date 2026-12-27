@@ -27,6 +27,48 @@ What `make test` compares with theory (measured on the current code, $k = 0.3$, 
 
 The first-order half-life is the same from every starting concentration; the second-order one doubles from one halving to the next, which is how the order is told apart in measured data.
 
+### The Arrhenius law
+
+How a rate constant grows with temperature, $k = A e^{-E_a/RT}$ ([src/arrhenius.c](src/arrhenius.c), theory in [docs/theory/02-arrhenius.md](docs/theory/02-arrhenius.md)). The constants are read off simulated decays, as in an experiment, and the exponential is derived a second way by adding up the energies of colliding molecules.
+
+![Arrhenius plot of hydrogen iodide](docs/theory/figures/arrhenius-plot.svg)
+
+| Check | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Slope of $\ln k$ against $1/T$, 555–781 K, $E_a = 180$ kJ/mol | −21649.0239 K | $-E_a/R$ | below $1 \times 10^{-10}$ | $1 \times 10^{-8}$ |
+| $E_a$ from the measured rate constants of HI | 185.31 kJ/mol | 185.42 kJ/mol (first and last row of the source) | 0.06 % | 2.8 % |
+| Integral over the collision energies, 300–900 K | — | $N_A \pi d^2 \sqrt{8k_BT/\pi\mu}\,e^{-E_0/RT}$ | $1.7 \times 10^{-10}$ | $1 \times 10^{-8}$ |
+| $E_a$ of the colliding spheres, 300 K | 21.2472 kJ/mol | $E_0 + RT/2 = 21.2472$ kJ/mol | $4.4 \times 10^{-7}$ | $1 \times 10^{-5}$ |
+
+### Chemical equilibrium and Le Chatelier's principle
+
+A reversible reaction with mass-action rates runs until the forward and the reverse rate balance at $K = k_f/k_r$, and runs again after something is added, removed, compressed or heated ([src/equilibrium.c](src/equilibrium.c), theory in [docs/theory/03-equilibrium.md](docs/theory/03-equilibrium.md)).
+
+![Iodide equilibrium after two disturbances](docs/theory/figures/equilibrium-disturbance.svg)
+
+| Check | Theory | Largest difference | Tolerance |
+|---|---|---|---|
+| Ester, $K = 4$, from five starting mixtures | 1/3 and 2/3 mol/L, or 0.1833 and 0.3667 mol/L | $6.8 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+| Relaxation rate near equilibrium, HI | $k_f([\mathrm{H_2}] + [\mathrm{I_2}]) + 4k_r[\mathrm{HI}]$ | $7.1 \times 10^{-6}$ | $1 \times 10^{-4}$ |
+| Shift after four disturbances of HI, $K = 50$ | root of $(h + 2x)^2 = K(a - x)(b - x)$ | $4.6 \times 10^{-14}$ | $1 \times 10^{-9}$ |
+| N₂O₄ at half the volume | quadratic formula | $8.8 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+| $K$ of N₂O₄ from runs at 260–360 K | van 't Hoff's equation | $2.0 \times 10^{-14}$ | $1 \times 10^{-9}$ |
+
+### Acid–base titration curves
+
+The pH while a strong base is added to an acid, from the balance of all charges in the solution ([src/titration.c](src/titration.c), theory in [docs/theory/04-titration.md](docs/theory/04-titration.md)): the half-equivalence point, the jump at equivalence and the buffer capacity.
+
+![Titration curves](docs/theory/figures/titration-curves.svg)
+
+| Check | Theory | Largest difference | Tolerance |
+|---|---|---|---|
+| pH at half equivalence, 0.1 M acids with $K_a = 10^{-4}$ to $10^{-8}$ | $\mathrm{p}K_a$ | 0.0026 (acetic acid 0.0005) | 0.01 |
+| 19 rows of a published table, strong and acetic acid | printed pH, two decimals | 0.0053 | 0.01 |
+| Steepest point of both curves | 25 mL, the equivalence point | $5.6 \times 10^{-8}$ (relative) | 0.1 % |
+| Largest buffer capacity of 0.1 M acetic acid | $\frac{\ln 10}{4}C$ | 0.07 % | 0.2 % |
+
+At 0.001 M the half-equivalence pH of acetic acid is 0.043 above its $\mathrm{p}K_a$: the rule needs an acid that is not too dilute.
+
 ## Running
 
 ```sh
@@ -41,7 +83,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: the Arrhenius law, chemical equilibrium, the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: the Brusselator, the Belousov–Zhabotinsky reaction, radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 
