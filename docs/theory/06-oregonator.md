@@ -74,7 +74,7 @@ where $C$ is the one value for which $X'' + CX' + F(X, z) = 0$ connects the two 
 
 **Assumptions and where they break.** A flat front in one dimension; a curved one moves at $v - D/R$. The catalyst does not diffuse. The medium must be excitable ($f$ above the range of S16), or it oxidises by itself.
 
-**Derivation.** With $\xi = (r - vt)\sqrt{1/\varepsilon D}$ the front is a steady solution of the ordinary equation above. For $z = 0$, $F = x(1 - x)$ is Fisher's equation, whose fronts have $C = 2$; any $z > 0$ lowers $F$ and makes the state ahead stable, which slows the front. This 2 is approached only logarithmically (Tyson and Fife 1980; Field and Noyes 1974b derived the square root and compared it with experiments).
+**Derivation.** With $\xi = (r - vt)\sqrt{1/\varepsilon D}$ the front is a steady solution of the ordinary equation above. For $x > q$, $F$ lies below $x(1 - x)$, whose fronts (Fisher's equation) have $C = 2$; a smaller $F$ gives a slower front. The front exists while $z$ lies between the two folds of S17: below the lower one the medium oxidises by itself, and near the upper one the front stops (Tyson and Fife 1980; Field and Noyes 1974b derived the square root and compared it with experiments).
 
 **Code.** `oregonator_front_speed` shoots in the plane of $X$ and $-X'$, `oregonator_wave_speed` times a front in the medium advanced by `oregonator_medium_step`.
 
