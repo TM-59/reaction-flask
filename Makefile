@@ -3,22 +3,26 @@ CFLAGS  ?= -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 LDLIBS  += -lm
 PYTHON  ?= python3
 
-MODEL   := src/kinetics.c
-HEADERS := src/kinetics.h
+# Each model is src/<model>.c with tests/test_<model>.c.
+MODELS  := kinetics arrhenius equilibrium titration brusselator oregonator
+SRC     := $(MODELS:%=src/%.c) src/ode.c src/stiff.c
+TESTS   := $(MODELS:%=test_%)
+HEADERS := $(wildcard src/*.h)
+FIGS    := tests/theory_figs.c $(wildcard tests/figs_*.c)
 
 .PHONY: all test check clean theory-figs theory-check
-all: test_kinetics theory_figs
+all: $(TESTS) theory_figs
 
-test_kinetics: $(MODEL) tests/test_kinetics.c $(HEADERS) tests/check.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/test_kinetics.c $(LDLIBS)
+test_%: tests/test_%.c $(SRC) $(HEADERS) tests/check.h
+	$(CC) $(CFLAGS) -o $@ $(SRC) $< $(LDLIBS)
 
 # Unit tests of the models against theory.
-test: test_kinetics
-	./test_kinetics
+test: $(TESTS)
+	@set -e; for t in $(TESTS); do echo "== $$t"; ./$$t; done
 
 # Regenerates the figures of docs/theory and docs/theory/figures/values.md.
-theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c tests/theory_figs.c $(LDLIBS)
+theory_figs: $(SRC) src/svg.c $(FIGS) $(HEADERS) tests/figs.h
+	$(CC) $(CFLAGS) -o $@ $(SRC) src/svg.c $(FIGS) $(LDLIBS)
 
 theory-figs: theory_figs
 	mkdir -p docs/theory/figures
@@ -33,4 +37,4 @@ theory-check:
 check: all test theory-check
 
 clean:
-	rm -f test_kinetics theory_figs
+	rm -f $(TESTS) theory_figs
