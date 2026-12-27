@@ -2,13 +2,14 @@
 
 Why the program is correct, from the repository alone: every law, theorem and numerical rule the code relies on, each stated in Markdown **with a figure**, the place in the code that implements it, and the test that checks it against theory within a stated tolerance.
 
-- Units: concentrations in mol/L, time in s; a first-order rate constant in 1/s, a second-order one in L/(mol s).
+- Units: concentrations in mol/L, time in s, energies in J/mol, temperatures in K; a first-order rate constant in 1/s, a second-order one in L/(mol s).
 - Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
 - `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
 
 ## Pages
 
 1. [Reaction kinetics and rate laws](01-rate-laws.md) — the rate law and its numerical integration, the integrated first- and second-order laws, half-lives
+2. [The Arrhenius law](02-arrhenius.md) — the rate constant against temperature, the energies of colliding molecules
 
 ## How the pieces depend on each other
 
@@ -18,6 +19,9 @@ flowchart TD
     S01 --> S03["S03 second order: 1/a = 1/a0 + kt"]
     S02 --> S04["S04 half-lives: ln 2 / k and 1 / (k a0)"]
     S03 --> S04
+    S02 --> S05["S05 Arrhenius law: ln k falls as Ea / RT"]
+    S03 --> S05
+    S06["S06 collisions above the threshold energy"] --> S05
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -28,10 +32,12 @@ flowchart TD
 | S02 | First order: $a(t) = a_0 e^{-kt}$, so $\ln a$ falls linearly with slope $-k$ | [1](01-rate-laws.md) | `figures/concentration.svg`, `figures/first-order-log.svg` | `src/kinetics.c#kinetics_first_order` | `tests/test_kinetics.c#test_first_order_matches_integrated_law` |
 | S03 | Second order: $1/a(t) = 1/a_0 + kt$, so $1/a$ rises linearly with slope $k$ | [1](01-rate-laws.md) | `figures/second-order-inverse.svg` | `src/kinetics.c#kinetics_second_order` | `tests/test_kinetics.c#test_second_order_matches_integrated_law` |
 | S04 | Half-lives: $t_{1/2} = \ln 2 / k$ (first order, independent of $a_0$) and $t_{1/2} = 1/(k a_0)$ (second order, each half-life twice the one before) | [1](01-rate-laws.md) | `figures/half-life.svg` | `src/kinetics.c#kinetics_half_life`, `src/kinetics.c#kinetics_time_to_reach` | `tests/test_kinetics.c#test_first_order_half_life_does_not_depend_on_a0`, `tests/test_kinetics.c#test_second_order_half_life_is_one_over_k_a0` |
+| S05 | $k = A e^{-E_a/RT}$, so $\ln k$ against $1/T$ is a line of slope $-E_a/R$ | [2](02-arrhenius.md) | `figures/arrhenius-plot.svg`, `figures/arrhenius-decay.svg` | `src/arrhenius.c#arrhenius_rate`, `src/arrhenius.c#arrhenius_energy`, `src/arrhenius.c#arrhenius_fit`, `src/arrhenius.c#arrhenius_measured_rate` | `tests/test_arrhenius.c#test_arrhenius_plot_is_a_line_of_slope_minus_ea_over_r`, `tests/test_arrhenius.c#test_arrhenius_parameters_are_recovered`, `tests/test_arrhenius.c#test_arrhenius_hydrogen_iodide` |
+| S06 | Collisions above a threshold energy $E_0$ give $k \propto \sqrt{T}\,e^{-E_0/RT}$ and $E_a = E_0 + RT/2$ | [2](02-arrhenius.md) | `figures/arrhenius-energies.svg`, `figures/arrhenius-collision.svg` | `src/arrhenius.c#collision_cross_section`, `src/arrhenius.c#collision_rate` | `tests/test_arrhenius.c#test_collision_rate_is_an_exponential`, `tests/test_arrhenius.c#test_collision_activation_energy` |
 
 ## Checks and tolerances
 
-All runs use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Delta t = 0.01$ s unless stated.
+The runs of the rate laws use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Delta t = 0.01$ s unless stated.
 
 | Test | What is compared | Tolerance |
 |---|---|---|
@@ -40,6 +46,11 @@ All runs use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Delta t = 0.01$ s un
 | `test_second_order_matches_integrated_law` | $a_0 = 1$, $0 \le t \le 20$ s: largest relative difference from $1/(1/a_0 + kt)$; least-squares slope of $1/a$ against $t$ | $1 \times 10^{-8}$; slope within $1 \times 10^{-8}$ of $k$ (relative) |
 | `test_first_order_half_life_does_not_depend_on_a0` | $a_0 = 0.1, 1, 10$: time for $a$ to fall to $a_0/2$, and from $a_0/2$ to $a_0/4$, against $\ln 2 / k$ | $1 \times 10^{-8}$ (relative) |
 | `test_second_order_half_life_is_one_over_k_a0` | $a_0 = 0.5, 1, 2$: time to $a_0/2$ against $1/(k a_0)$; time from $a_0/2$ to $a_0/4$ against $2/(k a_0)$ | $1 \times 10^{-8}$ (relative) |
+| `test_arrhenius_plot_is_a_line_of_slope_minus_ea_over_r` | $E_a = 180$ kJ/mol, 555 to 781 K, both orders: rate constants read off simulated decays, distance of $\ln k$ from the line and its slope against $-E_a/R$ | $1 \times 10^{-8}$; $1 \times 10^{-8}$ (relative) |
+| `test_arrhenius_parameters_are_recovered` | $k$ against the law; $E_a$ and $A$ from the fit and from two points | $1 \times 10^{-12}$; $1 \times 10^{-10}$ and $1 \times 10^{-9}$ (relative) |
+| `test_arrhenius_hydrogen_iodide` | $E_a$ from five measured rate constants of HI against 180 kJ/mol | 2.8 % |
+| `test_collision_rate_is_an_exponential` | $E_0 = 180$ kJ/mol, 300 to 900 K: the integral over energies against the closed form | $1 \times 10^{-8}$ (relative) |
+| `test_collision_activation_energy` | $E_0 = 20$ kJ/mol: $E_a$ from $k(T \pm 1$ K$)$ against $E_0 + RT/2$ | $1 \times 10^{-5}$ (relative) |
 
 ## Public functions that state no law
 
