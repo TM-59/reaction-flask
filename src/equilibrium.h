@@ -25,7 +25,8 @@ double reaction_relaxation(const Reaction *r, const double *c);
 /* Advance c by dt with one Runge-Kutta step along the extent of reaction. */
 void reaction_step(const Reaction *r, double *c, double dt);
 
-/* Let c react until forward and reverse rates agree within a relative 1e-14 or no longer change.
+/* Let c react until forward and reverse rates agree within a relative 1e-14, or within 1e-12 and no
+ * longer approach each other.
  * Returns the time taken, or -1 when that does not happen. */
 double reaction_run(const Reaction *r, double *c);
 
