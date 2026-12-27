@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 1. [Reaction kinetics and rate laws](01-rate-laws.md) — the rate law and its numerical integration, the integrated first- and second-order laws, half-lives
 2. [The Arrhenius law](02-arrhenius.md) — the rate constant against temperature, the energies of colliding molecules
 3. [Chemical equilibrium and Le Chatelier's principle](03-equilibrium.md) — the equilibrium constant and the approach to it, shifts after a disturbance, the effect of temperature
+4. [Acid–base titration curves](04-titration.md) — the charge balance, the half-equivalence point, the jump and the buffer plateau
 
 ## How the pieces depend on each other
 
@@ -27,6 +28,9 @@ flowchart TD
     S07 --> S08["S08 Le Chatelier: shifts after a disturbance"]
     S05 --> S09["S09 van 't Hoff: K against temperature"]
     S07 --> S09
+    S07 --> S10["S10 titration: the charges cancel"]
+    S10 --> S11["S11 half-equivalence: pH = pKa"]
+    S10 --> S12["S12 steepest at equivalence, buffer capacity"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -42,6 +46,9 @@ flowchart TD
 | S07 | The rates of a reversible reaction balance at $Q = K = k_f/k_r$ from any start; small deviations decay as $e^{-t/\tau}$ | [3](03-equilibrium.md) | `figures/equilibrium-starts.svg` | `src/equilibrium.c#reaction_rate`, `src/equilibrium.c#reaction_step`, `src/equilibrium.c#reaction_run`, `src/equilibrium.c#reaction_relaxation` | `tests/test_equilibrium.c#test_equilibrium_does_not_depend_on_the_start`, `tests/test_equilibrium.c#test_equilibrium_relaxation_rate` |
 | S08 | A disturbed equilibrium shifts so as to weaken the disturbance, back to $Q = K$ | [3](03-equilibrium.md) | `figures/equilibrium-disturbance.svg`, `figures/equilibrium-quotient.svg` | `src/equilibrium.c#equilibrium_shift`, `src/equilibrium.c#reaction_quotient` | `tests/test_equilibrium.c#test_equilibrium_shifts_against_the_disturbance`, `tests/test_equilibrium.c#test_equilibrium_shifts_with_the_volume` |
 | S09 | Van 't Hoff: $\ln K$ against $1/T$ has the slope $-\Delta H/R$ | [3](03-equilibrium.md) | `figures/equilibrium-temperature.svg` | `src/equilibrium.c#van_t_hoff` | `tests/test_equilibrium.c#test_equilibrium_constant_follows_van_t_hoff` |
+| S10 | $[\mathrm{H^+}]$ is the one positive root of the charge balance of acid, base and water | [4](04-titration.md) | `figures/titration-curves.svg` | `src/titration.c#titration_charge`, `src/titration.c#titration_ph` | `tests/test_titration.c#test_titration_matches_the_published_table`, `tests/test_titration.c#test_titration_balances_the_charges` |
+| S11 | $\mathrm{pH} = \mathrm{p}K_a + \log_{10}([\mathrm{A^-}]/[\mathrm{HA}])$, so $\mathrm{pH} \approx \mathrm{p}K_a$ at half equivalence | [4](04-titration.md) | `figures/titration-half.svg` | `src/titration.c#henderson_hasselbalch`, `src/titration.c#titration_equivalence` | `tests/test_titration.c#test_titration_half_equivalence_is_pka`, `tests/test_titration.c#test_titration_half_equivalence_fails_when_dilute` |
+| S12 | The curve is steepest at equivalence and flattest near $\mathrm{pH} = \mathrm{p}K_a$, where the buffer capacity is about $\frac{\ln 10}{4}C$ | [4](04-titration.md) | `figures/titration-slope.svg`, `figures/titration-buffer.svg` | `src/titration.c#titration_steepest`, `src/titration.c#buffer_capacity` | `tests/test_titration.c#test_titration_is_steepest_at_equivalence` |
 
 ## Checks and tolerances
 
@@ -64,6 +71,11 @@ The runs of the rate laws use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Del
 | `test_equilibrium_shifts_against_the_disturbance` | HI with $K = 50$, four disturbances: direction; extent against the quadratic formula; $Q$ against 50 | exact; $1 \times 10^{-9}$; $1 \times 10^{-10}$ (relative) |
 | `test_equilibrium_shifts_with_the_volume` | N₂O₄ at half the volume against the quadratic formula; net rate of compressed HI | $1 \times 10^{-10}$ (relative); $1 \times 10^{-15}$ mol/(L s) |
 | `test_equilibrium_constant_follows_van_t_hoff` | N₂O₄, 260 to 360 K, Arrhenius rates: $Q$ at the end and the slope of $\ln Q$ against $1/T$ | $1 \times 10^{-9}$ (relative) |
+| `test_titration_matches_the_published_table` | 0.1 M strong and acetic acid with 0.1 M NaOH: pH against 19 rows of the OpenStax table | 0.01 |
+| `test_titration_balances_the_charges` | 101 points of the curve: residue of the cubic in $[\mathrm{H^+}]$ over the sum of its terms | $1 \times 10^{-12}$ |
+| `test_titration_half_equivalence_is_pka` | $K_a = 10^{-4}$ to $10^{-8}$, 0.1 M: pH at half equivalence against $\mathrm{p}K_a$; the shift against the exact expression | 0.01; $1 \times 10^{-10}$ |
+| `test_titration_half_equivalence_fails_when_dilute` | 0.001 M acetic acid: the shift | above 0.01 |
+| `test_titration_is_steepest_at_equivalence` | steepest point against 25 mL; buffer capacity against the slope; its maximum against $\mathrm{p}K_a$ and $\frac{\ln 10}{4}C$ | 0.1 %; $1 \times 10^{-4}$; 0.01 and 0.2 % |
 
 ## Public functions that state no law
 
