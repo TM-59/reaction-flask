@@ -40,6 +40,20 @@ How a rate constant grows with temperature, $k = A e^{-E_a/RT}$ ([src/arrhenius.
 | Integral over the collision energies, 300–900 K | — | $N_A \pi d^2 \sqrt{8k_BT/\pi\mu}\,e^{-E_0/RT}$ | $1.7 \times 10^{-10}$ | $1 \times 10^{-8}$ |
 | $E_a$ of the colliding spheres, 300 K | 21.2472 kJ/mol | $E_0 + RT/2 = 21.2472$ kJ/mol | $4.4 \times 10^{-7}$ | $1 \times 10^{-5}$ |
 
+### Chemical equilibrium and Le Chatelier's principle
+
+A reversible reaction with mass-action rates runs until the forward and the reverse rate balance at $K = k_f/k_r$, and runs again after something is added, removed, compressed or heated ([src/equilibrium.c](src/equilibrium.c), theory in [docs/theory/03-equilibrium.md](docs/theory/03-equilibrium.md)).
+
+![Iodide equilibrium after two disturbances](docs/theory/figures/equilibrium-disturbance.svg)
+
+| Check | Theory | Largest difference | Tolerance |
+|---|---|---|---|
+| Ester, $K = 4$, from five starting mixtures | 1/3 and 2/3 mol/L, or 0.1833 and 0.3667 mol/L | $6.8 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+| Relaxation rate near equilibrium, HI | $k_f([\mathrm{H_2}] + [\mathrm{I_2}]) + 4k_r[\mathrm{HI}]$ | $7.1 \times 10^{-6}$ | $1 \times 10^{-4}$ |
+| Shift after four disturbances of HI, $K = 50$ | root of $(h + 2x)^2 = K(a - x)(b - x)$ | $4.6 \times 10^{-14}$ | $1 \times 10^{-9}$ |
+| N₂O₄ at half the volume | quadratic formula | $8.8 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+| $K$ of N₂O₄ from runs at 260–360 K | van 't Hoff's equation | $2.0 \times 10^{-14}$ | $1 \times 10^{-9}$ |
+
 ## Running
 
 ```sh
@@ -54,7 +68,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: chemical equilibrium, the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 

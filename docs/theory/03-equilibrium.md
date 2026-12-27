@@ -1,6 +1,6 @@
 # 3. Chemical equilibrium and Le Chatelier's principle
 
-A reversible reaction in a closed vessel. Concentrations are in mol/L, time in s. The examples are the formation of ethyl acetate ($K = 4$ in dioxane), H₂ + I₂ ⇌ 2 HI at 400 °C ($K = 50$) and N₂O₄ ⇌ 2 NO₂ ($\Delta H = 57.20$ kJ/mol); these constants are from OpenStax *Chemistry 2e*, the rate constants are chosen to have the right ratio. Every measured number quoted here is taken from [figures/values.md](figures/values.md), which `make theory-figs` regenerates.
+A reversible reaction in a closed vessel. Concentrations are in mol/L, time in s. The examples are the formation of ethyl acetate ($K = 4$ in dioxane), H₂ + I₂ ⇌ 2 HI at 400 °C ($K = 50$) and N₂O₄ ⇌ 2 NO₂ ($\Delta H = 57.20$ kJ/mol); these numbers are from OpenStax *Chemistry 2e*. The rate constants are chosen to have the right ratio, and $K = 4.6 \times 10^{-3}$ mol/L of N₂O₄ at 298.15 K is an assumed value, since S09 is about its change with temperature. Every measured number quoted here is taken from [figures/values.md](figures/values.md), which `make theory-figs` regenerates.
 
 ## S07 — At equilibrium the products and reactants have a fixed ratio
 

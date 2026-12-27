@@ -70,3 +70,24 @@ k = 0.3, dt = 0.01 s unless stated.
 | arrhenius collision | T = 700 K | k 3.590431e+09 L/(mol s), Ea 22.910 kJ/mol (E0 + RT/2 22.910) |
 | arrhenius collision | T = 800 K | k 5.897816e+09 L/(mol s), Ea 23.326 kJ/mol (E0 + RT/2 23.326) |
 | arrhenius collision | T = 900 K | k 8.736971e+09 L/(mol s), Ea 23.742 kJ/mol (E0 + RT/2 23.742) |
+| equilibrium starts | ester at the start 0.0 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1650 s) |
+| equilibrium starts | ester at the start 0.4 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1615 s) |
+| equilibrium starts | ester at the start 0.8 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1596 s) |
+| equilibrium starts | ester at the start 1.0 mol/L | end 0.666666666667 mol/L, Q = 4.000000000000 (reached within 1651 s) |
+| equilibrium disturbance | stage 0 | Q starts at 50.000, extent -0.000000 mol/L, then H2 0.100000, I2 0.100000, HI 0.707107 |
+| equilibrium disturbance | stage 1 | Q starts at 16.667, extent +0.048556 mol/L, then H2 0.251444, I2 0.051444, HI 0.804218 |
+| equilibrium disturbance | stage 2 | Q starts at 7.155, extent +0.037916 mol/L, then H2 0.213529, I2 0.013529, HI 0.380049 |
+| equilibrium temperature | 0.005 mol/L, T = 250 K | K = 5.403958e-05 mol/L (van 't Hoff 5.403958e-05), split 0.0506 |
+| equilibrium temperature | 0.005 mol/L, T = 270 K | K = 4.149303e-04 mol/L (van 't Hoff 4.149303e-04), split 0.1340 |
+| equilibrium temperature | 0.005 mol/L, T = 290 K | K = 2.405099e-03 mol/L (van 't Hoff 2.405099e-03), split 0.2918 |
+| equilibrium temperature | 0.005 mol/L, T = 310 K | K = 1.111268e-02 mol/L (van 't Hoff 1.111268e-02), split 0.5177 |
+| equilibrium temperature | 0.005 mol/L, T = 330 K | K = 4.265174e-02 mol/L (van 't Hoff 4.265174e-02), split 0.7419 |
+| equilibrium temperature | 0.005 mol/L, T = 350 K | K = 1.403778e-01 mol/L (van 't Hoff 1.403778e-01), split 0.8877 |
+| equilibrium temperature | 0.005 mol/L, T = 370 K | K = 4.061897e-01 mol/L (van 't Hoff 4.061897e-01), split 0.9551 |
+| equilibrium temperature | 0.050 mol/L, T = 250 K | K = 5.403958e-05 mol/L (van 't Hoff 5.403958e-05), split 0.0163 |
+| equilibrium temperature | 0.050 mol/L, T = 270 K | K = 4.149303e-04 mol/L (van 't Hoff 4.149303e-04), split 0.0445 |
+| equilibrium temperature | 0.050 mol/L, T = 290 K | K = 2.405099e-03 mol/L (van 't Hoff 2.405099e-03), split 0.1038 |
+| equilibrium temperature | 0.050 mol/L, T = 310 K | K = 1.111268e-02 mol/L (van 't Hoff 1.111268e-02), split 0.2096 |
+| equilibrium temperature | 0.050 mol/L, T = 330 K | K = 4.265174e-02 mol/L (van 't Hoff 4.265174e-02), split 0.3673 |
+| equilibrium temperature | 0.050 mol/L, T = 350 K | K = 1.403778e-01 mol/L (van 't Hoff 1.403778e-01), split 0.5574 |
+| equilibrium temperature | 0.050 mol/L, T = 370 K | K = 4.061897e-01 mol/L (van 't Hoff 4.061897e-01), split 0.7344 |
