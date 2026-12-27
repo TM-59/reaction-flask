@@ -24,7 +24,7 @@ Plotted against $1/T$, $\ln k$ is a straight line of slope $-E_a/R$. Two rate co
 
 **Code.** `arrhenius_rate` in `src/arrhenius.c` is the law and `arrhenius_fit` and `arrhenius_energy` invert it. `arrhenius_measured_rate` goes the way of an experiment: it runs the decay of S01 at one temperature for three half-lives in 400 steps and takes the slope of $\ln a$ or $1/a$ against time.
 
-**Tests.** `test_arrhenius_plot_is_a_line_of_slope_minus_ea_over_r`: for both orders and five temperatures the points stay within $1 \times 10^{-8}$ of the line and its slope within a relative $1 \times 10^{-8}$ of $-E_a/R$; the bound is that of S02 and S03 on the integrator, whose error here is about $10^{-11}$. `test_arrhenius_parameters_are_recovered` checks the fit. `test_arrhenius_hydrogen_iodide`: the slope through the measured points gives the 180 kJ/mol stated by the source, within the 2.8 % (±5 kJ/mol) to which that number is rounded.
+**Tests.** `test_arrhenius_plot_is_a_line_of_slope_minus_ea_over_r`: for both orders and five temperatures the points stay within $1 \times 10^{-8}$ of the line and its slope within a relative $1 \times 10^{-8}$ of $-E_a/R$; the bound is that of S02 and S03 on the integrator, whose error here is about $10^{-11}$. `test_arrhenius_parameters_are_recovered` checks the fit. `test_arrhenius_hydrogen_iodide`: the least-squares slope through the five measured points agrees with the source's own calculation from its first and last points, 185.4 kJ/mol, within 2.8 %. The source prints 180 kJ/mol: it rounds the slope of −22 300 K to −2.2 × 10⁴ K and the product 183 to 1.8 × 10⁵ J/mol, two roundings that take off 5.4 kJ/mol together.
 
 ## S06 — Where the exponential comes from
 

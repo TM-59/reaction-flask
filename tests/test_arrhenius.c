@@ -45,12 +45,15 @@ static void test_arrhenius_parameters_are_recovered(void)
     CHECK(arrhenius_fit(T_HI, k, 1, &a, &ea) == -1);
 }
 
-/* S05: the measured decomposition of hydrogen iodide. */
+/* S05: the measured decomposition of hydrogen iodide. The source takes the slope through its first
+ * and last rows; it prints 180 kJ/mol because it rounds 1/T, the slope and the energy to two or
+ * three digits on the way. Its calculation without the rounding is written out here. */
 static void test_arrhenius_hydrogen_iodide(void)
 {
     double a, ea;
     CHECK(arrhenius_fit(T_HI, K_HI, ROWS, &a, &ea) == 0);
-    CHECK_REL(ea, 180e3, 0.028);
+    double source = 8.314 * log(3.95e-2 / 3.52e-7) / (1 / 555.0 - 1 / 781.0); /* 185.4 kJ/mol */
+    CHECK_REL(ea, source, 0.028);
 }
 
 /* S06: the integral over the collision energies against its closed form. */
