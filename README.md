@@ -54,6 +54,21 @@ A reversible reaction with mass-action rates runs until the forward and the reve
 | N₂O₄ at half the volume | quadratic formula | $8.8 \times 10^{-15}$ | $1 \times 10^{-10}$ |
 | $K$ of N₂O₄ from runs at 260–360 K | van 't Hoff's equation | $2.0 \times 10^{-14}$ | $1 \times 10^{-9}$ |
 
+### Acid–base titration curves
+
+The pH while a strong base is added to an acid, from the balance of all charges in the solution ([src/titration.c](src/titration.c), theory in [docs/theory/04-titration.md](docs/theory/04-titration.md)): the half-equivalence point, the jump at equivalence and the buffer capacity.
+
+![Titration curves](docs/theory/figures/titration-curves.svg)
+
+| Check | Theory | Largest difference | Tolerance |
+|---|---|---|---|
+| pH at half equivalence, 0.1 M acids with $K_a = 10^{-4}$ to $10^{-8}$ | $\mathrm{p}K_a$ | 0.0026 (acetic acid 0.0005) | 0.01 |
+| 19 rows of a published table, strong and acetic acid | printed pH, two decimals | 0.0053 | 0.01 |
+| Steepest point of both curves | 25 mL, the equivalence point | $5.6 \times 10^{-8}$ (relative) | 0.1 % |
+| Largest buffer capacity of 0.1 M acetic acid | $\frac{\ln 10}{4}C$ | 0.07 % | 0.2 % |
+
+At 0.001 M the half-equivalence pH of acetic acid is 0.043 above its $\mathrm{p}K_a$: the rule needs an acid that is not too dilute.
+
 ## Running
 
 ```sh
@@ -68,7 +83,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: the Brusselator, the Belousov–Zhabotinsky reaction, radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 

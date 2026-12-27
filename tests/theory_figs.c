@@ -175,7 +175,7 @@ int main(int argc, char **argv)
                     "| Figure | Point | Value |\n|---|---|---|\n",
             K, DT);
     int bad = convergence() | concentration() | linearised(1) | linearised(2) | half_life() |
-              figs_arrhenius() | figs_equilibrium();
+              figs_arrhenius() | figs_equilibrium() | figs_titration();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
