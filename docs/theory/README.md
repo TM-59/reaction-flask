@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 2. [The Arrhenius law](02-arrhenius.md) — the rate constant against temperature, the energies of colliding molecules
 3. [Chemical equilibrium and Le Chatelier's principle](03-equilibrium.md) — the equilibrium constant and the approach to it, shifts after a disturbance, the effect of temperature
 4. [Acid–base titration curves](04-titration.md) — the charge balance, the half-equivalence point, the jump and the buffer plateau
+5. [The Brusselator, an oscillating reaction](05-brusselator.md) — small oscillations, the onset at $b = 1 + a^2$, the amplitude above it
 
 ## How the pieces depend on each other
 
@@ -31,6 +32,9 @@ flowchart TD
     S07 --> S10["S10 titration: the charges cancel"]
     S10 --> S11["S11 half-equivalence: pH = pKa"]
     S10 --> S12["S12 steepest at equivalence, buffer capacity"]
+    S01 -. "Runge-Kutta for two species" .-> S13["S13 Brusselator: small deviations oscillate"]
+    S13 --> S14["S14 onset of oscillation at b = 1 + a^2"]
+    S14 --> S15["S15 amplitude grows as a square root"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -49,6 +53,9 @@ flowchart TD
 | S10 | $[\mathrm{H^+}]$ is the one positive root of the charge balance of acid, base and water | [4](04-titration.md) | `figures/titration-curves.svg` | `src/titration.c#titration_charge`, `src/titration.c#titration_ph` | `tests/test_titration.c#test_titration_matches_the_published_table`, `tests/test_titration.c#test_titration_balances_the_charges` |
 | S11 | $\mathrm{pH} = \mathrm{p}K_a + \log_{10}([\mathrm{A^-}]/[\mathrm{HA}])$, so $\mathrm{pH} \approx \mathrm{p}K_a$ at half equivalence | [4](04-titration.md) | `figures/titration-half.svg` | `src/titration.c#henderson_hasselbalch`, `src/titration.c#titration_equivalence` | `tests/test_titration.c#test_titration_half_equivalence_is_pka`, `tests/test_titration.c#test_titration_half_equivalence_fails_when_dilute` |
 | S12 | The curve is steepest at equivalence and flattest near $\mathrm{pH} = \mathrm{p}K_a$, where the buffer capacity is about $\frac{\ln 10}{4}C$ | [4](04-titration.md) | `figures/titration-slope.svg`, `figures/titration-buffer.svg` | `src/titration.c#titration_steepest`, `src/titration.c#buffer_capacity` | `tests/test_titration.c#test_titration_is_steepest_at_equivalence` |
+| S13 | Small deviations from the steady state $(a, b/a)$ change as $e^{\sigma t}\cos\omega t$ with $\sigma = \frac12(b - 1 - a^2)$, $\omega = \sqrt{a^2 - \sigma^2}$ | [5](05-brusselator.md) | `figures/brusselator-time.svg` | `src/brusselator.c#brusselator_derivative`, `src/brusselator.c#brusselator_eigenvalue`, `src/brusselator.c#brusselator_measured_growth`, `src/ode.c#ode_rk4` | `tests/test_brusselator.c#test_brusselator_small_oscillations` |
+| S14 | Oscillations begin at the Hopf bifurcation $b = 1 + a^2$, without hysteresis | [5](05-brusselator.md) | `figures/brusselator-growth.svg` | `src/brusselator.c#brusselator_hopf`, `src/brusselator.c#brusselator_onset` | `tests/test_brusselator.c#test_brusselator_onset_is_at_the_hopf_point`, `tests/test_brusselator.c#test_brusselator_is_quiet_below_the_onset` |
+| S15 | Above the onset the amplitude of $x$ is $2a\sqrt{(b - b_c)/(2 + a^2)}$; the mean of $x$ is $a$ | [5](05-brusselator.md) | `figures/brusselator-amplitude.svg`, `figures/brusselator-cycle.svg` | `src/brusselator.c#brusselator_cycle`, `src/brusselator.c#brusselator_onset_amplitude` | `tests/test_brusselator.c#test_brusselator_amplitude_grows_as_a_square_root`, `tests/test_brusselator.c#test_brusselator_mean_is_the_feed` |
 
 ## Checks and tolerances
 
@@ -76,6 +83,11 @@ The runs of the rate laws use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Del
 | `test_titration_half_equivalence_is_pka` | $K_a = 10^{-4}$ to $10^{-8}$, 0.1 M: pH at half equivalence against $\mathrm{p}K_a$; the shift against the exact expression | 0.01; $1 \times 10^{-10}$ |
 | `test_titration_half_equivalence_fails_when_dilute` | 0.001 M acetic acid: the shift | above 0.01 |
 | `test_titration_is_steepest_at_equivalence` | steepest point against 25 mL; buffer capacity against the slope; its maximum against $\mathrm{p}K_a$ and $\frac{\ln 10}{4}C$ | 0.1 %; $1 \times 10^{-4}$; 0.01 and 0.2 % |
+| `test_brusselator_small_oscillations` | $a = 0.5, 1, 2$, $\sigma = \pm0.05$: growth rate and frequency read off runs against the eigenvalues | $1 \times 10^{-5}$; $1 \times 10^{-6}$ (relative) |
+| `test_brusselator_onset_is_at_the_hopf_point` | $a = 0.5, 1, 2, 3$: $b$ at which the measured growth changes sign against $1 + a^2$ | $1 \times 10^{-6}$ (relative) |
+| `test_brusselator_is_quiet_below_the_onset` | $a = 1$, $b = 1.95$ from $(2.5, 1)$: distance from the steady state at $t = 800$ | $1 \times 10^{-6}$ |
+| `test_brusselator_amplitude_grows_as_a_square_root` | $b - b_c = 0.001$: amplitude and period against the formulas; amplitude ratio at 0.004 and 0.001 against 2 | 0.5 %; 2 % |
+| `test_brusselator_mean_is_the_feed` | $a = 1$, $b = 2.1, 3, 5$: mean of $x$ over a cycle against $a$ | $1 \times 10^{-8}$ (relative) |
 
 ## Public functions that state no law
 
