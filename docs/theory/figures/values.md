@@ -120,3 +120,53 @@ k = 0.3, dt = 0.01 s unless stated.
 | titration slope | strong acid | steepest at 25.00000000 mL, pH 7.0000, 1e3.64 per mL |
 | titration slope | acetic acid | steepest at 24.99999861 mL, pH 8.7218, 1e1.92 per mL |
 | titration buffer | 0.1 M acetic acid | largest near pH 4.73: 0.057591 mol/L (ln 10 C / 4 = 0.057565) |
+| brusselator growth | a = 0.5 | onset found at b = 1.249999998 (1 + a^2 = 1.25) |
+| brusselator growth | a = 1.0 | onset found at b = 2.000000040 (1 + a^2 = 2.00) |
+| brusselator growth | a = 1.5 | onset found at b = 3.250000153 (1 + a^2 = 3.25) |
+| brusselator amplitude | a = 1, b = 2.001 | amplitude 0.036531 (formula 0.036515), period 6.283535, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.005 | amplitude 0.081833 (formula 0.081650), period 6.284940, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.020 | amplitude 0.164771 (formula 0.163299), period 6.290318, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.050 | amplitude 0.264049 (formula 0.258199), period 6.301604, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.100 | amplitude 0.381831 (formula 0.365148), period 6.322066, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.150 | amplitude 0.478084 (formula 0.447214), period 6.344740, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.200 | amplitude 0.564226 (formula 0.516398), period 6.369791, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.250 | amplitude 0.644552 (formula 0.577350), period 6.397371, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.300 | amplitude 0.721188 (formula 0.632456), period 6.427620, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.400 | amplitude 0.867765 (formula 0.730297), period 6.496567, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.500 | amplitude 1.009182 (formula 0.816497), period 6.577284, mean of x 1.0000000000 |
+| oregonator window | f = 0.470 | growth rate -3.55076 (trace -3.55077) |
+| oregonator window | f = 0.490 | growth rate -1.53229 (trace -1.53228) |
+| oregonator window | f = 0.500 | growth rate -0.52310 (trace -0.52308) |
+| oregonator window | f = 0.505 | growth rate -0.01850 (trace -0.01849) |
+| oregonator window | f = 0.510 | growth rate 0.48602 (trace 0.48608) |
+| oregonator window | f = 2.350 | growth rate 1.38462 (trace 1.38421) |
+| oregonator window | f = 2.400 | growth rate -0.10172 (trace -0.10171) |
+| oregonator window | f = 2.450 | growth rate -1.57855 (trace -1.57853) |
+| oregonator window | f = 2.500 | growth rate -3.04681 (trace -3.04680) |
+| oregonator window | oscillates | from f = 0.505183 to 2.396568 |
+| oregonator time | period of the full model | 7.736524 = 386.8 s (Runge-Kutta 7.736524); reduced model 7.446978 |
+| oregonator period | q = 7.62e-5, f = 1 | T0 = 6.987774, c = 10.56222 |
+| oregonator period | eps = 1.00e-08 | T = 6.98782234, (T - T0) / (c eps^(2/3)) = 0.99464 |
+| oregonator period | eps = 3.16e-08 | T = 6.98787844, (T - T0) / (c eps^(2/3)) = 0.99276 |
+| oregonator period | eps = 1.00e-07 | T = 6.98799893, (T - T0) / (c eps^(2/3)) = 0.99029 |
+| oregonator period | eps = 3.16e-07 | T = 6.98825751, (T - T0) / (c eps^(2/3)) = 0.98710 |
+| oregonator period | eps = 1.00e-06 | T = 6.98881186, (T - T0) / (c eps^(2/3)) = 0.98302 |
+| oregonator period | eps = 3.16e-06 | T = 6.98999889, (T - T0) / (c eps^(2/3)) = 0.97791 |
+| oregonator period | eps = 1.00e-05 | T = 6.99253740, (T - T0) / (c eps^(2/3)) = 0.97170 |
+| oregonator period | eps = 3.16e-05 | T = 6.99795982, (T - T0) / (c eps^(2/3)) = 0.96440 |
+| oregonator period | eps = 1.00e-04 | T = 7.00953383, (T - T0) / (c eps^(2/3)) = 0.95626 |
+| oregonator period | eps = 3.16e-04 | T = 7.03424503, (T - T0) / (c eps^(2/3)) = 0.94790 |
+| oregonator period | eps = 1.00e-03 | T = 7.08712902, (T - T0) / (c eps^(2/3)) = 0.94067 |
+| oregonator period | eps = 3.16e-03 | T = 7.20103772, (T - T0) / (c eps^(2/3)) = 0.93719 |
+| oregonator period | eps = 1.00e-02 | T = 7.45012519, (T - T0) / (c eps^(2/3)) = 0.94308 |
+| oregonator speed | z = 0.004 | front 1.53147, equation 1.53196 sqrt(D / eps) |
+| oregonator speed | z = 0.006 | front 1.37624, equation 1.37713 sqrt(D / eps) |
+| oregonator speed | z = 0.010 | front 1.20357, equation 1.20469 sqrt(D / eps) |
+| oregonator speed | z = 0.020 | front 0.91392, equation 0.91507 sqrt(D / eps) |
+| oregonator speed | z = 0.030 | front 0.68925, equation 0.69023 sqrt(D / eps) |
+| oregonator speed | z = 0.040 | front 0.48819, equation 0.48892 sqrt(D / eps) |
+| oregonator speed | z = 0.050 | front 0.29428, equation 0.29472 sqrt(D / eps) |
+| oregonator speed | recovering medium, eps = 0.010 | 1.51299 (rest 1.53398) |
+| oregonator speed | recovering medium, eps = 0.004 | 1.52544 (rest 1.53398) |
+| oregonator speed | recovering medium, eps = 0.002 | 1.52949 (rest 1.53398) |
+| oregonator speed | recovering medium, eps = 0.001 | 1.53150 (rest 1.53398) |
