@@ -31,7 +31,8 @@ BrusselatorGrowth brusselator_eigenvalue(const Brusselator *p);
  * logarithm of 12 successive maxima, and the time between them. */
 BrusselatorGrowth brusselator_measured_growth(const Brusselator *p);
 
-/* The b at which the measured growth changes its sign, by bisection between 1 and 2 (1 + a^2). */
+/* The b at which the measured growth changes its sign, by bisection over the range
+ * around it in which small deviations oscillate. */
 double brusselator_onset(double a);
 
 /* Run onto the limit cycle and measure it. Returns 0, or -1 when no cycle is reached. */
