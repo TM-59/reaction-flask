@@ -153,6 +153,14 @@ static void test_oregonator_front_speed(void)
         CHECK_REL(oregonator_wave_speed(&p, z[i], 0), c, 0.005);
         last = c;
     }
+    /* no jumps between those levels either: the speed falls evenly with z */
+    double before = oregonator_front_speed(p.q, p.f, 0.004), step = 0;
+    for (int i = 1; i < 100; i++) {
+        double c = oregonator_front_speed(p.q, p.f, 0.004 + 0.0005 * i);
+        CHECK(c < before && (i == 1 || before - c < 1.01 * step));
+        step = before - c;
+        before = c;
+    }
 }
 
 /* S18: waves in the resting, excitable medium come to the same speed for eps -> 0. */

@@ -244,17 +244,21 @@ static int overshoots(double q, double f, double z, double ahead, double behind,
 {
     double s = fast_slope(q, f, ahead, z), d = 1e-6 * ahead;
     double w = 0.5 * (c + sqrt(c * c - 4 * s)) * d;
-    while (ahead + d < behind) {
-        double h = fmin(0.002 * d, behind - ahead - d), x = ahead + d;
-        double k1 = c - fast(q, f, x, z) / w;
-        double k2 = c - fast(q, f, x + 0.5 * h, z) / (w + 0.5 * h * k1);
-        double k3 = c - fast(q, f, x + 0.5 * h, z) / (w + 0.5 * h * k2);
-        double k4 = c - fast(q, f, x + h, z) / (w + h * k3);
-        w += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
-        if (!(w > 0)) {
-            return 0;
+    /* w vanishes linearly at both ends, so the steps shrink with the distance to either of them */
+    while (behind - ahead - d > 1e-9) {
+        double x = ahead + d, h = 0.002 * fmin(d, behind - x);
+        const double at[4] = {0, 0.5, 0.5, 1}, weight[4] = {1, 2, 2, 1};
+        double k = 0, sum = 0;
+        for (int i = 0; i < 4; i++) {
+            double stage = w + at[i] * h * k;
+            if (!(stage > 0)) {
+                return 0; /* past zero F / w changes sign and would throw w back up */
+            }
+            k = c - fast(q, f, x + at[i] * h, z) / stage;
+            sum += weight[i] * k;
         }
-        d += fmax(h, 1e-15);
+        w += h / 6 * sum;
+        d += h;
     }
     return 1;
 }
