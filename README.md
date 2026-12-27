@@ -36,7 +36,7 @@ How a rate constant grows with temperature, $k = A e^{-E_a/RT}$ ([src/arrhenius.
 | Check | Measured | Theory | Difference | Tolerance |
 |---|---|---|---|---|
 | Slope of $\ln k$ against $1/T$, 555–781 K, $E_a = 180$ kJ/mol | −21649.0239 K | $-E_a/R$ | below $1 \times 10^{-10}$ | $1 \times 10^{-8}$ |
-| $E_a$ from the measured rate constants of HI | 185.31 kJ/mol | 185.42 kJ/mol (first and last row of the source) | 0.06 % | 2.8 % |
+| $E_a$ from the measured rate constants of HI | 185.31 kJ/mol | $183.05 \pm 3.68$ kJ/mol (Baulch et al. 1981, from the reverse reaction) | 1.2 % | 2.0 %, the stated uncertainty |
 | Integral over the collision energies, 300–900 K | — | $N_A \pi d^2 \sqrt{8k_BT/\pi\mu}\,e^{-E_0/RT}$ | $1.7 \times 10^{-10}$ | $1 \times 10^{-8}$ |
 | $E_a$ of the colliding spheres, 300 K | 21.2472 kJ/mol | $E_0 + RT/2 = 21.2472$ kJ/mol | $4.4 \times 10^{-7}$ | $1 \times 10^{-5}$ |
 

@@ -77,7 +77,7 @@ The runs of the rate laws use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Del
 | `test_second_order_half_life_is_one_over_k_a0` | $a_0 = 0.5, 1, 2$: time to $a_0/2$ against $1/(k a_0)$; time from $a_0/2$ to $a_0/4$ against $2/(k a_0)$ | $1 \times 10^{-8}$ (relative) |
 | `test_arrhenius_plot_is_a_line_of_slope_minus_ea_over_r` | $E_a = 180$ kJ/mol, 555 to 781 K, both orders: rate constants read off simulated decays, distance of $\ln k$ from the line and its slope against $-E_a/R$ | $1 \times 10^{-8}$; $1 \times 10^{-8}$ (relative) |
 | `test_arrhenius_parameters_are_recovered` | $k$ against the law; $E_a$ and $A$ from the fit and from two points | $1 \times 10^{-12}$; $1 \times 10^{-10}$ and $1 \times 10^{-9}$ (relative) |
-| `test_arrhenius_hydrogen_iodide` | $E_a$ from five measured rate constants of HI against the 185.4 kJ/mol between the first and the last of them | 2.8 % |
+| `test_arrhenius_hydrogen_iodide` | $E_a$ from five measured rate constants of HI against the $183.05 \pm 3.68$ kJ/mol evaluated by Baulch et al. from the reverse reaction and the equilibrium constant | 3.68 kJ/mol, the stated uncertainty (2.0 %) |
 | `test_collision_rate_is_an_exponential` | $E_0 = 180$ kJ/mol, 300 to 900 K: the integral over energies against the closed form | $1 \times 10^{-8}$ (relative) |
 | `test_collision_activation_energy` | $E_0 = 20$ kJ/mol: $E_a$ from $k(T \pm 1$ K$)$ against $E_0 + RT/2$ | $1 \times 10^{-5}$ (relative) |
 | `test_equilibrium_does_not_depend_on_the_start` | ester with $K = 4$ from five starts: concentrations against the exact fractions, $Q$ against 4 | $1 \times 10^{-10}$ (relative) |
