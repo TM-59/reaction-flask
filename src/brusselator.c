@@ -81,17 +81,21 @@ BrusselatorGrowth brusselator_measured_growth(const Brusselator *p)
     enum { PEAKS = 12 };
     double y[3] = {p->a + 1e-8, p->b / p->a, 0}, t[PEAKS], h[PEAKS], now = 0;
     double period = 2 * PI / p->a;
-    for (int i = 0; i < PEAKS; i++) {
+    int n = 0;
+    while (n < PEAKS) {
         double dt = next_extremum(p, y, period / 500, 1, 20 * period);
         if (dt < 0) {
             return (BrusselatorGrowth){NAN, 0};
         }
         now += dt;
-        t[i] = now;
-        h[i] = log(y[0] - p->a);
+        double height = y[0] - p->a;
+        if (n >= 3 && !(height > 1e-11 && height < 1e-4)) {
+            break; /* lost in rounding, or no longer small */
+        }
+        t[n] = now;
+        h[n++] = log(height);
     }
-    return (BrusselatorGrowth){kinetics_slope(t, h, PEAKS),
-                               2 * PI * (PEAKS - 1) / (t[PEAKS - 1] - t[0])};
+    return (BrusselatorGrowth){kinetics_slope(t, h, n), 2 * PI * (n - 1) / (t[n - 1] - t[0])};
 }
 
 /* S14 */

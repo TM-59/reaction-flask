@@ -28,7 +28,8 @@ double brusselator_hopf(double a);
 BrusselatorGrowth brusselator_eigenvalue(const Brusselator *p);
 
 /* The same two numbers from a run that starts 1e-8 beside the steady state: the slope of the
- * logarithm of 12 successive maxima, and the time between them. */
+ * logarithm of up to 12 successive maxima, as long as they lie between 1e-11 and 1e-4, and the
+ * time between them. */
 BrusselatorGrowth brusselator_measured_growth(const Brusselator *p);
 
 /* The b at which the measured growth changes its sign, by bisection over the range
