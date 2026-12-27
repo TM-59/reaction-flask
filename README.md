@@ -82,11 +82,26 @@ The simplest scheme of an oscillating reaction, $\dot x = a + x^2y - (b + 1)x$, 
 | Amplitude at $b - b_c = 0.001$ | $2a\sqrt{(b - b_c)/(2 + a^2)}$ | 0.14 % | 0.5 % |
 | Mean of $x$ over a cycle, $b = 2.1, 3, 5$ | $a$ | $1.8 \times 10^{-14}$ | $1 \times 10^{-8}$ |
 
+### The Belousov–Zhabotinsky reaction
+
+The Oregonator, three concentrations of the oscillating bromate–malonic acid mixture ([src/oregonator.c](src/oregonator.c), theory in [docs/theory/06-oregonator.md](docs/theory/06-oregonator.md)). Its times differ by a factor of up to $10^7$, so it runs on a stiff integrator ([src/stiff.c](src/stiff.c)). The period is compared with the asymptotic theory of relaxation oscillations, the speed of chemical waves with the travelling-wave equation.
+
+![Oscillation of the reaction](docs/theory/figures/oregonator-time.svg)
+
+![Front speed against the catalyst level](docs/theory/figures/oregonator-speed.svg)
+
+| Check | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Coefficient of $\varepsilon^{2/3}$ in the period | 10.5609 | 10.5622 | 0.012 % | 5 % |
+| Growth rate at both ends of the oscillating range of $f$ | — | trace of the Jacobian | 0.009 % | 1 % |
+| Front speed at $z = 0.004, 0.01, 0.03$, in $\sqrt{D/\varepsilon}$ | 1.5315, 1.2036, 0.6893 | 1.5320, 1.2047, 0.6902 | 0.14 % | 0.5 % |
+| Wave speed in the resting medium for $\varepsilon \to 0$ | 1.5335 | 1.5340 | 0.03 % | 1 % |
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (well under a second)
+make test          # the models against theory (about ten seconds)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -96,7 +111,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: the Belousov–Zhabotinsky reaction, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 

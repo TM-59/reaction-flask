@@ -20,7 +20,7 @@ In the reduced model it is unstable, and the mixture oscillates, where $\partial
 
 ![Growth rate against f](figures/oregonator-window.svg)
 
-*Figure: growth rate of small deviations against the stoichiometric factor $f$, from the eigenvalues (line) and read off runs (dots).*
+*Figure: growth rate of small deviations against the stoichiometric factor $f$, from the eigenvalues (line) and read off runs (dots). At the kinks the eigenvalues become real and the deviations no longer oscillate.*
 
 **Assumptions and where they break.** The bromate and the malonic acid do not run out, and the mixture is stirred. $f$ stands for the bromide set free per catalyst ion and is fitted, not measured.
 
@@ -78,7 +78,7 @@ where $C$ is the one value for which $X'' + CX' + F(X, z) = 0$ connects the two 
 
 **Code.** `oregonator_front_speed` shoots in the plane of $X$ and $-X'$, `oregonator_wave_speed` times a front in the medium advanced by `oregonator_medium_step`.
 
-**Tests.** `test_oregonator_front_speed`: for $z = 0.004, 0.01, 0.03$ the two speeds agree within 0.5 %; the grid (0.2) changes the speed by about $0.2^2/12 = 0.3$ % and the time step (0.001) by 0.1 %. $C$ is below 2 and falls. `test_oregonator_wave_speed`: with recovery on, the speeds at $\varepsilon = 0.002$ and 0.001 extrapolate linearly to $C(z_0)$ within 1 %.
+**Tests.** `test_oregonator_front_speed`: for $z = 0.004, 0.01, 0.03$ the two speeds agree within 0.5 %; the grid (0.2) changes the speed by about $0.2^2/12 = 0.3$ % and the time step (0.001) by 0.1 %. $C$ is below 2 and falls evenly over 100 levels between 0.004 and 0.0535. `test_oregonator_wave_speed`: with recovery on, the speeds at $\varepsilon = 0.002$ and 0.001 extrapolate linearly to $C(z_0)$ within 1 %.
 
 ## References
 
