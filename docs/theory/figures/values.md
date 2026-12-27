@@ -120,3 +120,17 @@ k = 0.3, dt = 0.01 s unless stated.
 | titration slope | strong acid | steepest at 25.00000000 mL, pH 7.0000, 1e3.64 per mL |
 | titration slope | acetic acid | steepest at 24.99999861 mL, pH 8.7218, 1e1.92 per mL |
 | titration buffer | 0.1 M acetic acid | largest near pH 4.73: 0.057591 mol/L (ln 10 C / 4 = 0.057565) |
+| brusselator growth | a = 0.5 | onset found at b = 1.249999998 (1 + a^2 = 1.25) |
+| brusselator growth | a = 1.0 | onset found at b = 2.000000040 (1 + a^2 = 2.00) |
+| brusselator growth | a = 1.5 | onset found at b = 3.250000153 (1 + a^2 = 3.25) |
+| brusselator amplitude | a = 1, b = 2.001 | amplitude 0.036531 (formula 0.036515), period 6.283535, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.005 | amplitude 0.081833 (formula 0.081650), period 6.284940, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.020 | amplitude 0.164771 (formula 0.163299), period 6.290318, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.050 | amplitude 0.264049 (formula 0.258199), period 6.301604, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.100 | amplitude 0.381831 (formula 0.365148), period 6.322066, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.150 | amplitude 0.478084 (formula 0.447214), period 6.344740, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.200 | amplitude 0.564226 (formula 0.516398), period 6.369791, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.250 | amplitude 0.644552 (formula 0.577350), period 6.397371, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.300 | amplitude 0.721188 (formula 0.632456), period 6.427620, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.400 | amplitude 0.867765 (formula 0.730297), period 6.496567, mean of x 1.0000000000 |
+| brusselator amplitude | a = 1, b = 2.500 | amplitude 1.009182 (formula 0.816497), period 6.577284, mean of x 1.0000000000 |

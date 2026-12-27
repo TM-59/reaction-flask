@@ -69,6 +69,19 @@ The pH while a strong base is added to an acid, from the balance of all charges 
 
 At 0.001 M the half-equivalence pH of acetic acid is 0.043 above its $\mathrm{p}K_a$: the rule needs an acid that is not too dilute.
 
+### The Brusselator
+
+The simplest scheme of an oscillating reaction, $\dot x = a + x^2y - (b + 1)x$, $\dot y = bx - x^2y$ ([src/brusselator.c](src/brusselator.c), theory in [docs/theory/05-brusselator.md](docs/theory/05-brusselator.md)). The onset of oscillation is searched on simulated runs and falls on the Hopf bifurcation $b = 1 + a^2$.
+
+![Measured growth rate against b](docs/theory/figures/brusselator-growth.svg)
+
+| Check | Theory | Largest difference | Tolerance |
+|---|---|---|---|
+| Onset found on runs, $a = 0.5, 1, 2, 3$ | $b = 1 + a^2$ | $3.9 \times 10^{-8}$ | $1 \times 10^{-6}$ |
+| Growth rate and frequency of small deviations | $\frac12(b - 1 - a^2)$ and $\sqrt{a^2 - \sigma^2}$ | $8.8 \times 10^{-6}$ and $7.4 \times 10^{-7}$ | $1 \times 10^{-5}$ and $1 \times 10^{-6}$ |
+| Amplitude at $b - b_c = 0.001$ | $2a\sqrt{(b - b_c)/(2 + a^2)}$ | 0.14 % | 0.5 % |
+| Mean of $x$ over a cycle, $b = 2.1, 3, 5$ | $a$ | $1.8 \times 10^{-14}$ | $1 \times 10^{-8}$ |
+
 ## Running
 
 ```sh
@@ -83,7 +96,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: the Brusselator, the Belousov–Zhabotinsky reaction, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: the Belousov–Zhabotinsky reaction, radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 

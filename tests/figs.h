@@ -14,5 +14,6 @@ const char *fig_path(const char *name);
 int figs_arrhenius(void);
 int figs_equilibrium(void);
 int figs_titration(void);
+int figs_brusselator(void);
 
 #endif
