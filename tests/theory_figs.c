@@ -1,6 +1,7 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curve is computed by src/kinetics.c; nothing is drawn by hand. */
+ * The figures of the later pages are in tests/figs_*.c. Every curve is computed by src/; nothing is
+ * drawn by hand. */
 #include "../src/kinetics.h"
 #include "../src/svg.h"
 #include "figs.h"
@@ -173,7 +174,8 @@ int main(int argc, char **argv)
                     "do not edit by hand.\n\nk = %.1f, dt = %.2f s unless stated.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n",
             K, DT);
-    int bad = convergence() | concentration() | linearised(1) | linearised(2) | half_life();
+    int bad = convergence() | concentration() | linearised(1) | linearised(2) | half_life() |
+              figs_arrhenius();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

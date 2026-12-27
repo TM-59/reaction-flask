@@ -27,6 +27,19 @@ What `make test` compares with theory (measured on the current code, $k = 0.3$, 
 
 The first-order half-life is the same from every starting concentration; the second-order one doubles from one halving to the next, which is how the order is told apart in measured data.
 
+### The Arrhenius law
+
+How a rate constant grows with temperature, $k = A e^{-E_a/RT}$ ([src/arrhenius.c](src/arrhenius.c), theory in [docs/theory/02-arrhenius.md](docs/theory/02-arrhenius.md)). The constants are read off simulated decays, as in an experiment, and the exponential is derived a second way by adding up the energies of colliding molecules.
+
+![Arrhenius plot of hydrogen iodide](docs/theory/figures/arrhenius-plot.svg)
+
+| Check | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Slope of $\ln k$ against $1/T$, 555–781 K, $E_a = 180$ kJ/mol | −21649.0239 K | $-E_a/R$ | below $1 \times 10^{-10}$ | $1 \times 10^{-8}$ |
+| $E_a$ from the measured rate constants of HI | 185.31 kJ/mol | 185.42 kJ/mol (first and last row of the source) | 0.06 % | 2.8 % |
+| Integral over the collision energies, 300–900 K | — | $N_A \pi d^2 \sqrt{8k_BT/\pi\mu}\,e^{-E_0/RT}$ | $1.7 \times 10^{-10}$ | $1 \times 10^{-8}$ |
+| $E_a$ of the colliding spheres, 300 K | 21.2472 kJ/mol | $E_0 + RT/2 = 21.2472$ kJ/mol | $4.4 \times 10^{-7}$ | $1 \times 10^{-5}$ |
+
 ## Running
 
 ```sh
@@ -41,7 +54,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Chemistry: the Arrhenius law, chemical equilibrium, the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
+Chemistry: chemical equilibrium, the Brusselator, the Belousov–Zhabotinsky reaction, titration curves, radioactive decay chains and diffusion-limited aggregation.
 
 ## License
 

@@ -36,7 +36,7 @@ Only the few collisions in the tail of the distribution react, and the tail grow
 
 ![Energies of colliding molecules](figures/arrhenius-energies.svg)
 
-*Figure: share of all collisions per kJ/mol at three temperatures, and the threshold of 20 kJ/mol. The area to its right is the reacting fraction.*
+*Figure: share of all collisions per kJ/mol at three temperatures, and the threshold of 20 kJ/mol. Only the collisions to its right can react.*
 
 ![Collision rates against 1/T](figures/arrhenius-collision.svg)
 

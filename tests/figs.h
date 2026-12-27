@@ -10,4 +10,7 @@ extern FILE *values;
 /* The path of a file in the figure directory; valid until the next call. */
 const char *fig_path(const char *name);
 
+/* One generator per model; each returns 0 on success. */
+int figs_arrhenius(void);
+
 #endif
