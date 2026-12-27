@@ -13,6 +13,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 3. [Chemical equilibrium and Le Chatelier's principle](03-equilibrium.md) — the equilibrium constant and the approach to it, shifts after a disturbance, the effect of temperature
 4. [Acid–base titration curves](04-titration.md) — the charge balance, the half-equivalence point, the jump and the buffer plateau
 5. [The Brusselator, an oscillating reaction](05-brusselator.md) — small oscillations, the onset at $b = 1 + a^2$, the amplitude above it
+6. [The Belousov–Zhabotinsky reaction and the Oregonator](06-oregonator.md) — the range of oscillation, the period of the relaxation oscillation, the speed of waves
 
 ## How the pieces depend on each other
 
@@ -35,6 +36,9 @@ flowchart TD
     S01 -. "Runge-Kutta for two species" .-> S13["S13 Brusselator: small deviations oscillate"]
     S13 --> S14["S14 onset of oscillation at b = 1 + a^2"]
     S14 --> S15["S15 amplitude grows as a square root"]
+    S14 -. "same bifurcation" .-> S16["S16 Oregonator: oscillates between two values of f"]
+    S16 --> S17["S17 period = T0 + c eps^(2/3)"]
+    S16 --> S18["S18 waves of speed C sqrt(D / eps)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -56,6 +60,9 @@ flowchart TD
 | S13 | Small deviations from the steady state $(a, b/a)$ change as $e^{\sigma t}\cos\omega t$ with $\sigma = \frac12(b - 1 - a^2)$, $\omega = \sqrt{a^2 - \sigma^2}$ | [5](05-brusselator.md) | `figures/brusselator-time.svg` | `src/brusselator.c#brusselator_derivative`, `src/brusselator.c#brusselator_eigenvalue`, `src/brusselator.c#brusselator_measured_growth`, `src/ode.c#ode_rk4` | `tests/test_brusselator.c#test_brusselator_small_oscillations` |
 | S14 | Oscillations begin at the Hopf bifurcation $b = 1 + a^2$, without hysteresis | [5](05-brusselator.md) | `figures/brusselator-growth.svg` | `src/brusselator.c#brusselator_hopf`, `src/brusselator.c#brusselator_onset` | `tests/test_brusselator.c#test_brusselator_onset_is_at_the_hopf_point`, `tests/test_brusselator.c#test_brusselator_is_quiet_below_the_onset` |
 | S15 | Above the onset the amplitude of $x$ is $2a\sqrt{(b - b_c)/(2 + a^2)}$; the mean of $x$ is $a$ | [5](05-brusselator.md) | `figures/brusselator-amplitude.svg`, `figures/brusselator-cycle.svg` | `src/brusselator.c#brusselator_cycle`, `src/brusselator.c#brusselator_onset_amplitude` | `tests/test_brusselator.c#test_brusselator_amplitude_grows_as_a_square_root`, `tests/test_brusselator.c#test_brusselator_mean_is_the_feed` |
+| S16 | The Oregonator's steady state is unstable where $1 - 2x_0 - 2qfx_0/(x_0 + q)^2 > \varepsilon$, between two values of $f$ | [6](06-oregonator.md) | `figures/oregonator-window.svg` | `src/oregonator.c#oregonator_full`, `src/oregonator.c#oregonator_reduced`, `src/oregonator.c#oregonator_steady`, `src/oregonator.c#oregonator_eigenvalue`, `src/oregonator.c#oregonator_measured_growth`, `src/stiff.c#stiff_try`, `src/stiff.c#stiff_step` | `tests/test_oregonator.c#test_stiff_integrator`, `tests/test_oregonator.c#test_oregonator_steady_state`, `tests/test_oregonator.c#test_oregonator_oscillates_between_two_values_of_f` |
+| S17 | The period is $T_0 + c\,\varepsilon^{2/3}$ for small $\varepsilon$: the time on the slow branches and the delay at the folds | [6](06-oregonator.md) | `figures/oregonator-time.svg`, `figures/oregonator-period.svg` | `src/oregonator.c#oregonator_cycle`, `src/oregonator.c#oregonator_relaxation_period`, `src/oregonator.c#oregonator_fold_coefficient` | `tests/test_oregonator.c#test_oregonator_period_scaling`, `tests/test_oregonator.c#test_oregonator_reduction` |
+| S18 | Waves move at $C(z)\sqrt{D/\varepsilon}$ with $C < 2$ from the travelling-wave equation | [6](06-oregonator.md) | `figures/oregonator-speed.svg`, `figures/oregonator-wave.svg` | `src/oregonator.c#oregonator_front_speed`, `src/oregonator.c#oregonator_medium_step`, `src/oregonator.c#oregonator_wave_speed` | `tests/test_oregonator.c#test_oregonator_front_speed`, `tests/test_oregonator.c#test_oregonator_wave_speed` |
 
 ## Checks and tolerances
 
@@ -88,6 +95,13 @@ The runs of the rate laws use $k = 0.3$ (in 1/s or L/(mol s)) and the step $\Del
 | `test_brusselator_is_quiet_below_the_onset` | $a = 1$, $b = 1.95$ from $(2.5, 1)$: distance from the steady state at $t = 800$ | $1 \times 10^{-6}$ |
 | `test_brusselator_amplitude_grows_as_a_square_root` | $b - b_c = 0.001$: amplitude and period against the formulas; amplitude ratio at 0.004 and 0.001 against 2 | 0.5 %; 2 % |
 | `test_brusselator_mean_is_the_feed` | $a = 1$, $b = 2.1, 3, 5$: mean of $x$ over a cycle against $a$ | $1 \times 10^{-8}$ (relative) |
+| `test_stiff_integrator` | stiff problem with the solution $(e^{-2t}, e^{-t})$: observed order; error at a tolerance of $10^{-9}$ | within 10 % of 3; $1 \times 10^{-7}$ (relative) |
+| `test_oregonator_steady_state` | $f = 0.6, 1, 3$: right-hand sides of both forms at $x_0$ | $1 \times 10^{-14}$ |
+| `test_oregonator_oscillates_between_two_values_of_f` | 0.2 % inside and outside both ends of the range: sign and size of the growth rate read off runs | exact; 1 % |
+| `test_oregonator_period_scaling` | $\varepsilon = 10^{-5}, 10^{-6}, 10^{-7}$: coefficient of $\varepsilon^{2/3}$ in $T - T_0$ against $c$ | 5 % |
+| `test_oregonator_reduction` | $\varepsilon' = 2 \times 10^{-7}$ and $10^{-7}$: ratio of the differences in period from the reduced model against 2 | 5 % |
+| `test_oregonator_front_speed` | $z = 0.004, 0.01, 0.03$ held fixed: speed of the simulated front against the travelling-wave equation | 0.5 % |
+| `test_oregonator_wave_speed` | resting medium with recovery: speed extrapolated to $\varepsilon = 0$ against $C(z_0)$ | 1 % |
 
 ## Public functions that state no law
 
