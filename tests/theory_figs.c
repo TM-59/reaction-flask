@@ -3,6 +3,7 @@
  * Every curve is computed by src/kinetics.c; nothing is drawn by hand. */
 #include "../src/kinetics.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -12,9 +13,9 @@ enum { STEPS = 2000, EVERY = 200, DOTS = STEPS / EVERY + 1, STRIDE = 10, LINE = 
 
 static const double K = 0.3, DT = 0.01;
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -59,7 +60,7 @@ static int convergence(void)
     }
     Chart c = {"Runge-Kutta error at t = 20 s", "log10 dt (s)", "log10 relative error",
                0, 0, 0, 0, NULL, 0, 0};
-    return svg_plot(path("convergence.svg"), &c, s, 4);
+    return svg_plot(fig_path("convergence.svg"), &c, s, 4);
 }
 
 /* S02 and S03: a(t) of both orders, laws as lines and the numerical solution as dots. */
@@ -88,7 +89,7 @@ static int concentration(void)
     s[3] = (Series){"second order, numerical", dx, dy[1], DOTS, "#d62728", SVG_DOTS};
     Chart c = {"Concentration, k = 0.3, a0 = 1 mol/L", "t (s)", "a (mol/L)", 0, 20, 0, 1.2,
                NULL, 0, 4};
-    return svg_plot(path("concentration.svg"), &c, s, 4);
+    return svg_plot(fig_path("concentration.svg"), &c, s, 4);
 }
 
 /* S02 or S03: the straight-line plot, ln(a/a0) for order 1 and 1/a for order 2. */
@@ -121,7 +122,7 @@ static int linearised(int order)
                 0, 20, 0, 0, NULL, 0, 4};
     Chart c2 = {"Second order: 1/a is a straight line of slope k", "t (s)", "1/a (L/mol)",
                 0, 20, 0, 0, NULL, 0, 4};
-    return svg_plot(path(order == 1 ? "first-order-log.svg" : "second-order-inverse.svg"),
+    return svg_plot(fig_path(order == 1 ? "first-order-log.svg" : "second-order-inverse.svg"),
                     order == 1 ? &c1 : &c2, s, 2);
 }
 
@@ -153,7 +154,7 @@ static int half_life(void)
     };
     Chart c = {"Half-life against initial concentration, k = 0.3", "a0 (mol/L)",
                "half-life (s)", 0, 4, 0, 14, NULL, 0, 7};
-    return svg_plot(path("half-life.svg"), &c, s, 4);
+    return svg_plot(fig_path("half-life.svg"), &c, s, 4);
 }
 
 int main(int argc, char **argv)
@@ -163,7 +164,7 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
